@@ -1,0 +1,74 @@
+{
+  "theme": "hybrid",
+  "archetype": "Archetype 4 (Swiss & High-Contrast) twisted with Neo-Brutalist Activist",
+  "typography": {
+    "font_stack": {
+      "headings": "Antonio, sans-serif",
+      "display_quotes": "Fraunces, serif",
+      "body": "'EB Garamond', serif"
+    },
+    "font_urls": [
+      "https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,400;9..144,700&display=swap"
+    ],
+    "guidelines": "Do NOT use Inter or Roboto. Use Antonio for urgent, bold headlines (tracking-tight). Use Fraunces for oversized, poetic pull-quotes. Use EB Garamond for the main readable book text with generous leading (leading-relaxed to leading-loose) and poetry-style staggered line breaks."
+  },
+  "colors": {
+    "light": {
+      "background": "hsl(40, 33%, 96%)",
+      "foreground": "hsl(0, 0%, 10%)",
+      "primary": "hsl(16, 100%, 50%)", 
+      "primary_foreground": "hsl(40, 33%, 96%)",
+      "accent": "hsl(355, 78%, 35%)",
+      "accent_foreground": "hsl(40, 33%, 96%)",
+      "border": "hsl(0, 0%, 10%)"
+    },
+    "dark": {
+      "background": "hsl(0, 0%, 10%)",
+      "foreground": "hsl(40, 33%, 96%)",
+      "primary": "hsl(48, 100%, 50%)",
+      "primary_foreground": "hsl(0, 0%, 10%)",
+      "accent": "hsl(120, 20%, 50%)",
+      "accent_foreground": "hsl(0, 0%, 10%)",
+      "border": "hsl(40, 33%, 96%)"
+    },
+    "guidelines": "High-contrast activist palette. Bone/ivory and ink black form the foundation. International orange or atomic yellow serve as urgent triggers. Deep blood red or faded sage for secondary accents. Maintain hard edges."
+  },
+  "images": {
+    "hero_background": {
+      "url": "https://images.unsplash.com/photo-1591622180684-b96c52ef3908?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwyfHxwZWFjZSUyMHByb3Rlc3R8ZW58MHx8fHwxNzgxMTY1NDk1fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Large crowd holding signs. Use with a heavy blend mode (multiply) or heavy grain overlay (max 40% opacity) to preserve typography contrast."
+    },
+    "parable_section": {
+      "url": "https://images.unsplash.com/photo-1516708274537-6f91e34ccaf2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwyfHxtYWNhcXVlJTIwbW9ua2V5JTIwbmF0dXJlfGVufDB8fHx8MTc4MTE2NTQ5NXww&ixlib=rb-4.1.0&q=85",
+      "description": "Selective photo of a primate. To be used in the scrollytelling parable section as a sticky visual anchor while text scrolls."
+    },
+    "nuclear_warning_divider": {
+      "url": "https://images.unsplash.com/photo-1773415418045-ccccfce85a6e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGV4cGxvc2lvbiUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzgxMTY1NDk1fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Fiery orange sunset clouds simulating an atomic silhouette. Use as a full-bleed parallax divider before the 'Bad for your life' chapters."
+    }
+  },
+  "components": {
+    "navigation": "Sticky/fixed header, completely solid background or heavy glassmorphism with sharp bottom border (1px). Includes 'NewWaysToday' text logo and a 'Dark Mode' native toggle switch. Clear 'Read Book' and 'Join' CTAs.",
+    "hero": "Massive Antonio typography. Left-aligned, asymmetric. Use grain/noise texture overlay on the background image. The title 'The Hundredth Monkey' should dominate the viewport.",
+    "parable_scrollytelling": "A split layout. Left (or right) side is pinned with the macaque monkey image. The opposite side contains scroll-triggered text reveals using Framer Motion. The text is staggered, poetry-like.",
+    "chapter_reader": "Pinned TOC sidebar on the left. Minimal reading chrome. Content column has max-width for optimal reading. Body text in EB Garamond with generous leading and poetic line breaks. Large Fraunces pull quotes breaking out of the content margin.",
+    "signup_funnel": "Brutalist card layout. Solid 1px or 2px borders, sharp corners. A high-contrast 'Join the awakening' email input field, using Shadcn Input customized to look like a printed form. Bold CTA button.",
+    "share_bar": "Sticky bottom bar or floating action button group with raw, pixel-perfect icons for Twitter, Facebook, Copy Link, Email.",
+    "footer": "Massive contact typography ('ProfessorKnowOne@gmail.com'). Deep contrasting background (if body is light, footer is dark). 1px grid lines separating links."
+  },
+  "motion": {
+    "guidelines": "Framer motion is MANDATORY for scroll-triggered text reveals. Use slow-pulsing animations (scale 1 to 1.05) on atomic warning elements. Text reveals should stagger by characters or lines to emulate a typewriter or sudden realization. Scroll transitions should be stark, not overly soft."
+  },
+  "layout": {
+    "guidelines": "Asymmetric grids. Emphasize negative space. Brutalist-inspired: expose borders (border-collapse style or explicit 1px borders), avoid rounded corners (use rounded-none or max rounded-sm). Optical alignment over strict geometric alignment for text blocks."
+  },
+  "donts": [
+    "NO purple or teal gradients.",
+    "NO Inter, Roboto, or standard SaaS fonts.",
+    "NO generic Vercel/Stripe-style card grids.",
+    "NO rounded, soft, or muddy shadows. Use hard dropshadows or 1px borders.",
+    "NO centered walls of text. Keep text left-aligned with poetic staggered line breaks.",
+    "NO AI-slop gloss. Everything must feel like a printed, raw, activist pamphlet."
+  ],
+  "testing": "All interactive elements (buttons, inputs, toggles, share links) MUST include data-testid attributes in kebab-case format (e.g., 'dark-mode-toggle', 'email-signup-input')."
+}
