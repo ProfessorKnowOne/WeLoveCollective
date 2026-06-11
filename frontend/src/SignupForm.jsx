@@ -1,86 +1,64 @@
 import React, { useState } from "react";
-import axios from "axios";
-
-const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+import Field from "./components/signup/Field";
+import { submitSignup, extractErrorMessage } from "./components/signup/api";
 
 export default function SignupForm() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [why, setWhy] = useState("");
+  const [form, setForm] = useState({ name: "", email: "", why: "" });
   const [status, setStatus] = useState("idle"); // idle | submitting | success | error
   const [message, setMessage] = useState("");
 
+  const setField = (key) => (e) =>
+    setForm((f) => ({ ...f, [key]: e.target.value }));
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!email.trim()) return;
+    if (!form.email.trim()) return;
     setStatus("submitting");
     setMessage("");
     try {
-      const res = await axios.post(`${API}/signup`, {
-        name: name.trim() || null,
-        email: email.trim(),
-        why: why.trim() || null,
-      });
+      const data = await submitSignup(form);
       setStatus("success");
       setMessage(
-        `You're in${res.data?.name ? `, ${res.data.name}` : ""}. We just added one more monkey to the field.`
+        `You're in${data?.name ? `, ${data.name}` : ""}. We just added one more monkey to the field.`
       );
-      setName("");
-      setEmail("");
-      setWhy("");
+      setForm({ name: "", email: "", why: "" });
     } catch (err) {
       setStatus("error");
-      const detail =
-        err?.response?.data?.detail?.[0]?.msg ||
-        err?.response?.data?.detail ||
-        "Something broke on our end. Try again in a moment.";
-      setMessage(typeof detail === "string" ? detail : "Invalid input.");
+      setMessage(extractErrorMessage(err));
     }
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="grid gap-4"
-      data-testid="signup-form"
-    >
+    <form onSubmit={handleSubmit} className="grid gap-4" data-testid="signup-form">
       <div className="grid sm:grid-cols-2 gap-4">
-        <label className="block">
-          <span className="eyebrow block mb-2">First Name</span>
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Imo"
-            className="w-full bg-transparent border-2 border-current px-4 py-3 font-body text-lg outline-none focus:bg-[hsl(var(--primary))] focus:text-[hsl(var(--primary-foreground))] focus:border-[hsl(var(--primary))]"
-            data-testid="signup-name-input"
-          />
-        </label>
-        <label className="block">
-          <span className="eyebrow block mb-2">Email *</span>
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@thenewfield.org"
-            className="w-full bg-transparent border-2 border-current px-4 py-3 font-body text-lg outline-none focus:bg-[hsl(var(--primary))] focus:text-[hsl(var(--primary-foreground))] focus:border-[hsl(var(--primary))]"
-            data-testid="signup-email-input"
-          />
-        </label>
+        <Field
+          label="First Name"
+          type="text"
+          value={form.name}
+          onChange={setField("name")}
+          placeholder="Imo"
+          testId="signup-name-input"
+        />
+        <Field
+          label="Email *"
+          type="email"
+          required
+          value={form.email}
+          onChange={setField("email")}
+          placeholder="you@thenewfield.org"
+          testId="signup-email-input"
+        />
       </div>
 
-      <label className="block">
-        <span className="eyebrow block mb-2">Why are you joining? (optional)</span>
-        <textarea
-          value={why}
-          onChange={(e) => setWhy(e.target.value)}
-          rows={3}
-          placeholder="I want to be the hundredth monkey because…"
-          className="w-full bg-transparent border-2 border-current px-4 py-3 font-body text-lg outline-none resize-none focus:bg-[hsl(var(--primary))] focus:text-[hsl(var(--primary-foreground))] focus:border-[hsl(var(--primary))]"
-          data-testid="signup-why-input"
-        />
-      </label>
+      <Field
+        label="Why are you joining? (optional)"
+        multiline
+        rows={3}
+        value={form.why}
+        onChange={setField("why")}
+        placeholder="I want to be the hundredth monkey because…"
+        testId="signup-why-input"
+      />
 
       <div className="flex flex-wrap items-center gap-4 pt-2">
         <button

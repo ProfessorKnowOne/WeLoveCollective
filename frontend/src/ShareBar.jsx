@@ -1,12 +1,10 @@
 import React, { useState } from "react";
 import { Twitter, Facebook, Link2, Mail } from "lucide-react";
+import ShareButton from "./components/share/ShareButton";
+import { copyToClipboard } from "./lib/clipboard";
 
-export default function ShareBar({ title = "The Hundredth Monkey", variant = "inline" }) {
-  const [copied, setCopied] = useState(false);
-  const url = typeof window !== "undefined" ? window.location.origin : "";
-  const text = `${title} — read it, share it, be the hundredth monkey.`;
-
-  const items = [
+function buildShareItems(title, text, url) {
+  return [
     {
       key: "twitter",
       label: "X / Twitter",
@@ -26,35 +24,19 @@ export default function ShareBar({ title = "The Hundredth Monkey", variant = "in
       href: `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(text + "\n\n" + url)}`,
     },
   ];
+}
 
-  const copyLink = async () => {
-    const flash = () => {
+export default function ShareBar({ title = "The Hundredth Monkey", variant = "inline" }) {
+  const [copied, setCopied] = useState(false);
+  const url = typeof window !== "undefined" ? window.location.origin : "";
+  const text = `${title} — read it, share it, be the hundredth monkey.`;
+  const items = buildShareItems(title, text, url);
+
+  const handleCopy = async () => {
+    const ok = await copyToClipboard(url);
+    if (ok) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
-    };
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(url);
-        return flash();
-      }
-      throw new Error("clipboard-unavailable");
-    } catch (e) {
-      // Fallback for sandboxed iframes / older browsers
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = url;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        flash();
-      } catch (err) {
-        // Last resort: open a prompt so user can copy manually
-        window.prompt("Copy this link:", url);
-      }
     }
   };
 
@@ -67,24 +49,13 @@ export default function ShareBar({ title = "The Hundredth Monkey", variant = "in
       data-testid="share-bar"
     >
       <span className="eyebrow mr-2">Pass it on</span>
-      {items.map(({ key, label, icon: Icon, href }) => (
-        <a
-          key={key}
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-ghost"
-          aria-label={`Share on ${label}`}
-          data-testid={`share-${key}`}
-        >
-          <Icon size={14} />
-          <span>{label}</span>
-        </a>
+      {items.map(({ key, ...rest }) => (
+        <ShareButton key={key} shareKey={key} {...rest} />
       ))}
       <button
         type="button"
         className="btn-ghost"
-        onClick={copyLink}
+        onClick={handleCopy}
         data-testid="share-copy-link"
       >
         <Link2 size={14} />

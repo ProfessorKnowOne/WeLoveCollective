@@ -1,0 +1,41 @@
+{
+  "summary": "Frontend regression sweep after Home/Reader/NavBar/Footer/ShareBar/SignupForm refactor. All review-requested flows pass. One real refactor regression caught and fixed: ShareBar was spreading an item object that contained a `key` field into <ShareButton {...item} />, which produced 4 'spreading key into JSX' React warnings on every page load. Fix applied (destructure key before spread). After fix: 0 console errors on both Home and /read.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "FIXED in this iteration: ShareBar.jsx was spreading buildShareItems items ({key,label,icon,href}) directly into <ShareButton key={item.key} shareKey={item.key} {...item} />. React 18+ logs a warning whenever a spread object contains a `key` prop, even if an explicit key is also passed. Refactored to `items.map(({key, ...rest}) => <ShareButton key={key} shareKey={key} {...rest} />)`. Console errors went from 4 -> 0.",
+    "Home.jsx is now a clean 20-line composition of 6 child components — excellent separation. Each home component is single-purpose and animation configs (fadeUp/CARD_REVEAL/LINE_REVEAL/QUOTE_REVEAL/FADE_IN/RISE_IN) live as module-level constants per the refactor brief.",
+    "Reader.jsx is now ~76 lines (was ~317). hooks.js cleanly extracts useScrollToHash + useActiveChapter. ChapterBlock dispatches by block.type — easy to extend.",
+    "ChapterBlock uses key={`${j}:${line}`} for verse lines (line + index) — stable, content-aware key. Good.",
+    "ChapterBody uses key={`${chapter.id}-${i}`} for blocks — stable for static JSON content. Acceptable for static book data per code comment.",
+    "FOLLOW_SOCIALS precomputed in socials.js avoids re-filtering on every Footer render. Footer.jsx + FooterSocial both correctly consume from socials.js (DRY).",
+    "SignupForm now uses a single `form` state object via Field — cleaner than the previous 3 useState hooks. submitSignup/extractErrorMessage extracted into api.js.",
+    "NavBar split (NavLinks + ThemeToggle) and Footer split (FooterSocial + FooterNav) are clean and preserve all data-testids.",
+    "Minor observation (NOT a bug): IntersectionObserver-based useActiveChapter in hooks.js uses rootMargin '-25% 0px -55% 0px'. After clicking a TOC link near the bottom (e.g. marbles ch 27), Playwright at 1920x1080 sees smooth-scroll land short of the target and the active class settles on the chapter currently in the 20% observer band, not on the clicked chapter. This is the SAME behavior as iteration_2 (no regression), and is correct UX — active reflects scroll position, not last click."
+  ],
+  "updated_files": [
+    "/app/frontend/src/ShareBar.jsx"
+  ],
+  "success_rate": {
+    "backend": "n/a (frontend-only review per request)",
+    "frontend": "100% (all listed regression checks pass after key-spread fix)"
+  },
+  "test_credentials": "none — no auth in this app",
+  "seed_data_creation": "1 new signup created (qa_refactor_<ts>@example.com). Idempotent: second submit with same email also returned success without duplicating.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "BASE_URL: https://website-maker-581.preview.emergentagent.com . Refactor is complete and clean. data-testid pattern unchanged from iteration_2 (signup-{field}-input, signup-submit-button, signup-feedback, hero-*, pillar-card-{0..2}, home-social-{key}, footer-social-{key}, share-{key}, share-copy-link, toc-link-{chapter-id}, chapter-image-{chapter-id}, dotchart, reader-end-cta, reader-right-rail). EmailStr backend rejects .test TLDs — use @example.com. ShareBar items must NOT spread a `key`-containing object — always destructure before spreading (fix applied).",
+  "rca of the issue": "Console warnings 'A props object containing a key prop is being spread into JSX' on every page render. Root cause: ShareBar.jsx mapped over `items` (objects with shape {key, label, icon, href}) and wrote `<ShareButton key={item.key} shareKey={item.key} {...item} />`. React 18.3+ warns on this pattern even when an explicit key is provided. Fix: `items.map(({key, ...rest}) => <ShareButton key={key} shareKey={key} {...rest} />)`. Verified 0 console errors on Home + /read after fix."
+}

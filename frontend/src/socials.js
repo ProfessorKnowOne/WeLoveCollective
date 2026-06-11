@@ -30,3 +30,6 @@ export const SOCIALS = [
     icon: Mail,
   },
 ];
+
+// Pre-computed once at module load — avoids re-filtering on every render.
+export const FOLLOW_SOCIALS = SOCIALS.filter((s) => s.key !== "email");
