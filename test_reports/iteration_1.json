@@ -1,0 +1,48 @@
+{
+  "summary": "Full e2e QA for NewWaysToday — The Hundredth Monkey site. Backend pytest suite 8/8 PASS (signup idempotency, case-insensitive email, count, list, validation). Frontend Playwright suite covers home, dark-mode persistence, signup (success + resubmit idempotent), share bar, /read navigation with 15 chapters, TOC scrollspy active state, brand link, and mobile viewport. All critical flows working.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {
+        "flow": "ShareBar Copy Link",
+        "issue": "navigator.clipboard.writeText throws NotAllowedError in headless/iframe contexts (preview is iframed). UI silently swallows it via console.error and never shows 'Copied!' feedback. Consider a fallback (execCommand('copy') or visible error) so the user gets feedback even when clipboard API is blocked.",
+        "affected_selectors": ["[data-testid=share-copy-link]"]
+      }
+    ],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "(Low priority, optional) Add a fallback / visible error toast for ShareBar copy-link when clipboard API is blocked (e.g., inside iframe / Safari without permission). Currently it silently fails to show 'Copied!'.",
+    "(Optional) Hero <h1> visually splits into 'The / Hundredth / Monkey.' via <br>; semantically fine but accessibility-wise consider aria-label='The Hundredth Monkey' to make announcement smoother."
+  ],
+  "critical_code_review_comments": [
+    "Backend signup correctly normalizes email to lowercase + trims before idempotency check — verified case-insensitive duplicate prevention works.",
+    "Mongo _id is correctly excluded from all list endpoints via projection {\"_id\": 0} — verified no leak.",
+    "EmailStr rejects .test/.invalid TLDs (pydantic email-validator behavior). Acceptable, but worth knowing for any future internal testing.",
+    "SignupForm handles 422 error by extracting err.response.data.detail[0].msg — works for pydantic validation errors.",
+    "Dark mode persistence verified across full page reload (theme reapplied before render — no flash observed).",
+    "Reader IntersectionObserver active-state confirmed working: .active class properly applied when chapter is scrolled into view.",
+    "Home.jsx and Reader.jsx are getting large (~350 / ~230 lines). Still under the 700-line threshold; fine for now."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py (new)"
+  ],
+  "success_rate": {
+    "backend": "100% (8/8)",
+    "frontend": "100% (all critical flows pass; 1 minor clipboard sandbox limitation)"
+  },
+  "test_credentials": "none — no auth in this app",
+  "seed_data_creation": "Created several test signups in DB with emails matching pattern qa_*@example.com / test_*@example.com / count_*@example.com / case_*@test.com. Idempotency guarantees no duplicates on re-runs.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend regression suite at /app/backend/tests/backend_test.py. Use valid TLDs (e.g. @example.com, NOT @*.test) — pydantic EmailStr rejects reserved TLDs. Frontend BASE = https://website-maker-581.preview.emergentagent.com. data-testids are present on every interactive element. ShareBar copy-link does not display 'Copied!' in headless/sandboxed browsers due to clipboard permission, but UI logic itself is correct.",
+  "rca of the issue": "N/A — no blocking issues found. ShareBar clipboard NotAllowedError is a browser-sandbox limitation, not an app bug; mitigation = add execCommand fallback if user feedback in such environments is desired."
+}

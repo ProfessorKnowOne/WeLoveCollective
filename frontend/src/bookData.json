@@ -1,0 +1,843 @@
+[
+  {
+    "id": "cover",
+    "title": "The Hundredth Monkey",
+    "subtitle": "\"There is no cure for nuclear war — ONLY PREVENTION!\"",
+    "blocks": [
+      {
+        "type": "verse",
+        "lines": [
+          "the hundredth monkey",
+          "\"There is no cure for nuclear war - ONLY PREVENTION!\"",
+          "ken keyes, jr.",
+          "Author of HANDBOOK TO HIGHER CONSCIOUSNESS"
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "the hundredth monkey",
+          "\"There is no cure for nuclear war - ONLY PREVENTION!\"",
+          "ken keyes, jr.",
+          "Second Edition, VISION BOOKS"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dedication",
+    "title": "Dedication",
+    "subtitle": "To the Dinosaurs",
+    "blocks": [
+      {
+        "type": "verse",
+        "lines": [
+          "This Book",
+          "is dedicated",
+          "to the Dinosaurs,",
+          "who mutely warn us",
+          "that a species",
+          "which cannot adapt",
+          "to changing conditions",
+          "will become extinct."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreword",
+    "title": "Foreword",
+    "subtitle": "Ken Keyes, Jr. — December 1981",
+    "blocks": [
+      {
+        "type": "prose",
+        "text": "Two events converged on me this summer. They supplements each other and gave me the inspiration and added push I needed. They made me respond to the urgency I had felt brewing in me for some time to express my concern about the worldwide danger of nuclear weapons."
+      },
+      {
+        "type": "prose",
+        "text": "The first event was my viewing the videotape \"The Last Epidemic,\" taken at a symposium held in November, 1980 on the unacceptability of nuclear weapons for human health. I was deeply impressed by the physicians and scientists who brought their knowledge and eloquence to that meeting. Their stature and level of experience, insight and courage left no doubt in my mind that my priorities had to be rearranged. I had to add my voice and speak out now!"
+      },
+      {
+        "type": "prose",
+        "text": "The second experience was my exposure to the Hundredth Monkey Phenomenon, which I learned about in talks by Marilyn Ferguson and Carl Rogers. This phenomenon shows that when enough of us are aware of something, all of us become aware of it."
+      },
+      {
+        "type": "prose",
+        "text": "That concept confirmed my own intuitive trust in the basic tenet of my work - that the appreciation and love we have for ourselves and others creates an expanding energy field that becomes a growing power in the world. This radical new support gives me the counterbalance of hope to offset the doomsday story of nuclear destruction."
+      },
+      {
+        "type": "prose",
+        "text": "There is no need to feel helpless or get paralyzed by hopelessness. We know we have the power to make changes if we can join together and raise our voices in unison. There is more power in numbers than we ever hoped to dream about! I call for us to let our numbers grow exponentially as we all take it on ourselves to spread these messages."
+      },
+      {
+        "type": "prose",
+        "text": "We are the bearers of a new vision. We can dispel the old destructive myths and replace them with the life-enriching truths that are essential to continued life on our planet."
+      },
+      {
+        "type": "prose",
+        "text": "Ken Keyes, Jr. St. Mary, Kentucky December, 1981"
+      }
+    ]
+  },
+  {
+    "id": "introduction",
+    "title": "Introduction",
+    "subtitle": "The drama of our megaton madness",
+    "blocks": [
+      {
+        "type": "verse",
+        "lines": [
+          "your letting me",
+          "share the drama of",
+          "our megaton madness",
+          "with you."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "This book",
+          "does not deal",
+          "with petty matters."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "It tells how",
+          "to operate our lives-",
+          "and our world."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "It tells us how to stay alive!"
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "The mess",
+          "we've brought upon ourselves",
+          "is a most perilous",
+          "and challenging one."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "The broad picture",
+          "pieced together here",
+          "will show you",
+          "the immensity of",
+          "the nuclear dangers,",
+          "the futility of any defense",
+          "or protection,",
+          "the power of the new awareness",
+          "and your role",
+          "in the unfolding drama."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "There is a phenomenon",
+          "I'd like to tell you about."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "In it may lie",
+          "our only hope",
+          "of a future",
+          "for our species!"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the-story",
+    "title": "The Story of the Hundredth Monkey",
+    "subtitle": "Koshima Island, 1952",
+    "blocks": [
+      {
+        "type": "verse",
+        "lines": [
+          "The Japanese monkey,",
+          "Macaca fuscata,",
+          "has been observed in the wild",
+          "for a period of over 30 years."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "In 1952,",
+          "on the island of Koshima",
+          "scientists were providing monkeys",
+          "with sweet potatoes",
+          "dropped in the sand.",
+          "The monkeys liked the taste",
+          "of the raw sweet potatoes,",
+          "but they found the dirt",
+          "unpleasant."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "An 18-month-old female",
+          "named Imo",
+          "found she could solve the problem",
+          "by washing the potatoes",
+          "in a nearby stream.",
+          "She taught this trick",
+          "to her mother.",
+          "Her playmates also",
+          "learned this new way",
+          "and they taught their mothers, too,"
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "This cultural innovation",
+          "was gradually picked up",
+          "by various monkeys",
+          "before the eyes of the scientists."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "Between 1952 and 1958,",
+          "all the young monkeys",
+          "learned to wash",
+          "the sandy sweet potatoes",
+          "to make them more palatable."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "Only the adults",
+          "who imitated their children",
+          "learned this social improvement.",
+          "Other adults",
+          "kept eating",
+          "the dirty sweet potatoes."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "Then something starting took place.",
+          "In the autumn of 1958,",
+          "a certain number of Koshima monkeys",
+          "were washing sweet potatoes -",
+          "the exact number is not known."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "Let us suppose",
+          "that when the sun rose one morning",
+          "there were 99 monkeys",
+          "in Koshima Island",
+          "who had learned",
+          "to wash their sweet potatoes."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "Let's further suppose",
+          "that later that morning,",
+          "the hundredth monkey",
+          "learned to wash potatoes."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "THEN IT HAPPENED!"
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "By that evening",
+          "almost everyone in the tribe",
+          "was washing sweet potatoes",
+          "before eating them."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "The added energy",
+          "of this hundredth monkey",
+          "somehow created",
+          "an ideological breakthrough!"
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "But notice."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "A most surprising thing",
+          "observed by these scientists",
+          "was that the habit",
+          "of washing sweet potatoes",
+          "then jumped over the sea-"
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "Colonies of monkeys",
+          "on other islands",
+          "and the mainland troop of monkeys,",
+          "at Takasakiyama",
+          "began washing",
+          "their sweet potatoes!*"
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "*Lifetide by Lyall Watson, pp. 147 - 148.  Bantam Books 1980.  This book",
+          "gives other",
+          "fascinating details."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "field-effect",
+    "title": "The Field Effect",
+    "subtitle": "When a critical number achieves awareness…",
+    "blocks": [
+      {
+        "type": "verse",
+        "lines": [
+          "achieves and awareness,",
+          "this new awareness",
+          "may be communicated",
+          "from mind to mind."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "Although the exact number may vary,",
+          "the Hundredth Monkey Phenomenon",
+          "means that when only",
+          "a limited number of people",
+          "know of a new way,",
+          "it may remain",
+          "the consciousness property",
+          "of these people."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "But there is a point at which",
+          "if only one more person",
+          "tunes-in to a new awareness,",
+          "a field is strengthened",
+          "so that this awareness",
+          "is picked up by almost everyone!"
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "Your awareness",
+          "is needed",
+          "in saving the world",
+          "from nuclear war."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "You may be",
+          "the Hundredth Monkey\"*...."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "You may furnish",
+          "the added consciousness energy",
+          "to create",
+          "the shared awareness",
+          "of the urgent necessity",
+          "to rapidly achieve",
+          "a nuclear-free world."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "*A videotape or 16 mm movie entitled \"The Hundredth Monkey\" is",
+          "available form",
+          "the Hartley Film Foundation, Inc., Cat Rock Road, Cos Cob, CT  06807 (203)",
+          "869-9633.",
+          "This tape features Dr. Rupert Sheldrake, John White, Robert Theobald and",
+          "Ken",
+          "Keyes."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nuclear-monster",
+    "title": "The Incredible Nuclear Monster",
+    "subtitle": "George Kistiakowsky · Herbert Scoville, Jr.",
+    "blocks": [
+      {
+        "type": "verse",
+        "lines": [
+          "what I know now,",
+          "I never would have helped",
+          "to develop the bomb.\"",
+          "spoke George Kistiakowsky,",
+          "an advisor to President Eisenhower",
+          "who worked on the",
+          "Manhattan Project."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "Let's look at",
+          "the almost incredible",
+          "nuclear monster",
+          "we have created",
+          "in the last",
+          "forty years",
+          "on Planet Earth...."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "Herbert Scoville, Jr.",
+          "former",
+          "deputy director for research",
+          "of the",
+          "Central Intelligence Agency",
+          "warns,"
+        ]
+      },
+      {
+        "type": "prose",
+        "text": "The unfortunate situation is that today we are moving - sliding downhill - toward the probability or the likelihood that a nuclear conflict will actually break out - and that somebody will use one of these nuclear weapons in a conflict or perhaps even by accident."
+      }
+    ]
+  },
+  {
+    "id": "bad-for-life",
+    "title": "Nuclear War Is Bad for Your Life",
+    "subtitle": "Carl Sagan — winners equal losers",
+    "blocks": [
+      {
+        "type": "verse",
+        "lines": [
+          "The only result",
+          "of a substantial",
+          "nuclear exchange",
+          "would be a hollow victory",
+          "in which the \"winners\"",
+          "would be no better off",
+          "than the losers."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "An all-out nuclear war",
+          "could make our planet",
+          "uninhabitable",
+          "for a million year!"
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "A nuclear war",
+          "can end",
+          "the way we live."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "It cannot be won -",
+          "it can only be lost."
+        ]
+      },
+      {
+        "type": "prose",
+        "text": "Winning equals losing."
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "The word \"war\"",
+          "is too mild",
+          "to apply to",
+          "this nuclear craziness."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "Carl Sagan at the Conference on the",
+          "Long-Term Biological Consequences of",
+          "Nuclear War stated:"
+        ]
+      },
+      {
+        "type": "prose",
+        "text": "We have an excellent chance that if Nation A attacks Nation B with an effective first strike, counterforce only, then Nation A has thereby committed suicide, even if Nation B has not lifted a finger to retaliate.*"
+      },
+      {
+        "type": "prose",
+        "text": "The Cold and the Dark by Paul R, Ehrlich, Carl Sagan, Donald Kennedy, Walter Orr Roberts, p. 33. W. W. Norton and Co., 1984."
+      }
+    ]
+  },
+  {
+    "id": "bad-for-winners",
+    "title": "Nuclear War Is Bad for Winners",
+    "subtitle": "The raft and the waterfall",
+    "blocks": [
+      {
+        "type": "verse",
+        "lines": [
+          "Suppose you and your family",
+          "are rafting down",
+          "an unexplored river."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "Most of your attention",
+          "is on steering the raft",
+          "away from the rocks",
+          "and keeping it",
+          "off the banks",
+          "so that it will not",
+          "get damaged or stranded."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "Several miles downstream",
+          "unknown to you",
+          "lies a huge waterfall",
+          "that will fling you",
+          "and your family",
+          "on the rocks below."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "It is easy to miss",
+          "the significance of certain signals",
+          "that are coming to you."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bad-for-family",
+    "title": "Nuclear War Is Bad for Your Family",
+    "subtitle": "The distant rumbling",
+    "blocks": [
+      {
+        "type": "verse",
+        "lines": [
+          "You have noticed a distant,",
+          "rumbling background sound.",
+          "But what does it mean?",
+          "You can see a mist",
+          "in the air ahead of you.",
+          "There's nothing alarming",
+          "that seems to call for",
+          "your immediate attention."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "And, besides,",
+          "you are so busy",
+          "guiding the raft",
+          "and keeping it off the rocks",
+          "that you don't want to think",
+          "of anything else",
+          "right now."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "Maybe the rumbling",
+          "will go away...."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "But the distant rumbling",
+          "is getting louder."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "We can ignore it -",
+          "or we can use",
+          "our intelligent minds",
+          "to inform us",
+          "of the dangers",
+          "we must avoid."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bad-for-brain",
+    "title": "Nuclear War Is Bad for Your Brain",
+    "subtitle": "The Conqueror — St. George, Utah, 1954",
+    "blocks": [
+      {
+        "type": "verse",
+        "lines": [
+          "What are the signs",
+          "and the scientific data",
+          "that are so easy for us",
+          "to ignore -",
+          "but which are giving us",
+          "a clear warning",
+          "of a certain catastrophe",
+          "that lies ahead",
+          "if we remain",
+          "on our present course?*"
+        ]
+      },
+      {
+        "type": "prose",
+        "text": "In 1954, actors John Wayne, Susan Hayward, Agnes Moorehead, and producer Dick Powell filmed \"The Conqueror\" on the sandy dunes outside St. George, Utah. We had previously conducted a number of atomic bomb tests in Nevada about 150 miles away. For three months, the filmmakers were breathing the dust laced with radioactive plutonium fallout. Twenty-five years later John Wayne, Susan Hayward, Agnes Moorehead, and Dick Powell had all died of cancer. Of the \"220 people in the cast and crew, ninety-one had contracted cancer by late 1980, and half of the cancer victims had died of the disease.\" From Killing Our Own by Harvey Wasserman and Norman Solomon, p. 81, Dell Publishing Company, Inc., 1982. Also see The Day We Bombed Utah: America's Most Lethal Secret by John G. Fuller, New American Library, 1984. This book documents the way the government has repeatedly lied to us and withheld documents - even in court proceedings under oath."
+      }
+    ]
+  },
+  {
+    "id": "grand-junction",
+    "title": "The Hidden Costs",
+    "subtitle": "Grand Junction, Colorado, 1970",
+    "blocks": [
+      {
+        "type": "verse",
+        "lines": [
+          "in Grand Junction, Colorado,",
+          "noticed an increase",
+          "in cleft palate,",
+          "cleft lip",
+          "and other birth defects."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "The homes of these people",
+          "had been built",
+          "with waste rock and sand",
+          "from a uranium refining operation!"
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "The University of Colorado",
+          "Medical Center",
+          "obtained federal funds",
+          "to investigate this."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "But these funds",
+          "were cut off",
+          "a year later."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "Why?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bad-for-navajo",
+    "title": "Nuclear War Is Bad for Navajo Indians",
+    "subtitle": "Lung cancer in the uranium mines",
+    "blocks": [
+      {
+        "type": "verse",
+        "lines": [
+          "Navajo Indians",
+          "who went down",
+          "into uranium mines",
+          "in Arizona",
+          "have died -",
+          "and are right now dying -",
+          "of lung cancer,",
+          "previously rare among Navajos."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "In a recent study,",
+          "Dr. Gerald Buker pointed out",
+          "that the risk factor",
+          "of lung cancer",
+          "among Navajo uranium miners",
+          "increases by at least 85%!"
+        ]
+      },
+      {
+        "type": "prose",
+        "text": "Robert Minogue and Karl Goller of the Nuclear Regulatory Commission jointly wrote on September 11, 1978:"
+      },
+      {
+        "type": "prose",
+        "text": "The evidence that, within the range of exposure levels encountered by radiation workers, there is no threshold, i.e., a level which can be assumed as safe in an absolute sense.... any amount of radiation has a finite probability of inducing a health effect, e.g., cancer.*"
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "All exposure,",
+          "however small,",
+          "has a cumulative effect",
+          "on your body."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "It all adds up",
+          "over your entire lifetime."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "*Shut Down, p. 72.  The Book Publishing Co., 156 Drakes Lane,",
+          "Summertown, TN",
+          "38483.  1979."
+        ]
+      },
+      {
+        "type": "prose",
+        "text": "In the nuclear honeymoon decades of the forties and fifties, the harmful effects of nuclear radiation on human health were underestimated by as much as ten thousand times! Ibid., p. 167."
+      }
+    ]
+  },
+  {
+    "id": "bad-for-children",
+    "title": "Nuclear War Is Bad for Children",
+    "subtitle": "Portsmouth, New Hampshire — Dr. Helen Caldicott",
+    "blocks": [
+      {
+        "type": "verse",
+        "lines": [
+          "Nuclear submarine workers",
+          "at Portsmouth, New Hampshire,",
+          "are developing cancer",
+          "at a rate that is double",
+          "the expected incidence."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "Dr. Helen Caldicott,",
+          "author of Nuclear Madness,",
+          "was invited to speak",
+          "to a meeting of these workers,",
+          "but only four men appeared."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "They told her",
+          "that the Navy",
+          "had threatened them",
+          "with the loss",
+          "of their jobs",
+          "if they came",
+          "to hear her talk."
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          "Are jobs more important",
+          "than life itself?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bad-for-animals",
+    "title": "Nuclear War Is Bad for Animals",
+    "subtitle": "Dr. Kosta Tsipis · MIT · 1980",
+    "blocks": [
+      {
+        "type": "verse",
+        "lines": [
+          "In November, 1980,",
+          "a group of physicians and scientists",
+          "held a symposium",
+          "at University of California",
+          "in Berkeley.",
+          "At this symposium",
+          "Dr. Kosta Tsipis,",
+          "Professor of Physics,",
+          "Massachusetts Institute of Technology,",
+          "stated:"
+        ]
+      },
+      {
+        "type": "prose",
+        "text": "....our earth is surrounded by a thin layer of ozone. Ozone is a particular isotope of oxygen that has the lovely property of absorbing much of the ultraviolet rays of the sun. The ultraviolet rays of the sun are the ones that cause skin burns. When you go to the beach and you get sunburned, that's what does it. In addition, the ultraviolet rays of the sun blind eyes that are exposed to them for any period of time. The very fact that we can exist on this earth - that there is a fauna, animals with eyes on this earth - is based on the existence of the ozone layer that filters out most of the ultraviolet rays of the sun and therefore allows us to survive."
+      },
+      {
+        "type": "prose",
+        "text": "What happens when a nuclear weapon explodes is that a very large number of nitrogen oxides are gene"
+      }
+    ]
+  }
+]
