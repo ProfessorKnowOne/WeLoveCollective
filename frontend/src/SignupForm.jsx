@@ -1,39 +1,15 @@
-import React, { useState } from "react";
+import React from "react";
 import Field from "./components/signup/Field";
-import { submitSignup, extractErrorMessage } from "./components/signup/api";
+import { useSignup } from "./components/signup/useSignup";
 
 export default function SignupForm() {
-  const [form, setForm] = useState({ name: "", email: "", why: "" });
-  const [status, setStatus] = useState("idle"); // idle | submitting | success | error
-  const [message, setMessage] = useState("");
-
-  const setField = (key) => (e) =>
-    setForm((f) => ({ ...f, [key]: e.target.value }));
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!form.email.trim()) return;
-    setStatus("submitting");
-    setMessage("");
-    try {
-      const data = await submitSignup(form);
-      setStatus("success");
-      setMessage(
-        `You're in${data?.name ? `, ${data.name}` : ""}. We just added one more monkey to the field.`
-      );
-      setForm({ name: "", email: "", why: "" });
-    } catch (err) {
-      setStatus("error");
-      setMessage(extractErrorMessage(err));
-    }
-  };
+  const { form, status, message, setField, handleSubmit } = useSignup();
 
   return (
     <form onSubmit={handleSubmit} className="grid gap-4" data-testid="signup-form">
       <div className="grid sm:grid-cols-2 gap-4">
         <Field
           label="First Name"
-          type="text"
           value={form.name}
           onChange={setField("name")}
           placeholder="Imo"

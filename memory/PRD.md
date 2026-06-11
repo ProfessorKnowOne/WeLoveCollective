@@ -53,7 +53,8 @@ A free, sharable digital edition of Ken Keyes Jr.'s 1981 anti-nuclear classic, p
 - Pages (`src/Home.jsx`, `src/Reader.jsx`) are thin compositions; shared shells (`NavBar`, `Footer`, `ShareBar`, `SignupForm`) stay at `src/` root.
 - Sub-components live in `src/components/{home,reader,nav,footer,share,signup}/`; reader scroll-spy + hash-scroll extracted to `src/components/reader/hooks.js`.
 - Animation configs are module-level constants; list keys are stable (content-derived); `FOLLOW_SOCIALS` precomputed in `socials.js`; clipboard fallback in `src/lib/clipboard.js`.
-- `theme.js` localStorage stores only the non-sensitive "light"/"dark" preference (documented inline). `components/ui/use-toast.js` is untouched shadcn boilerplate.
+- `theme.js` localStorage stores only the non-sensitive "light"/"dark" preference (documented inline); context value memoized (useMemo/useCallback). `components/ui/use-toast.js` is untouched shadcn boilerplate.
+- Signup logic lives in `components/signup/useSignup.js` hook; `Field` passes explicit HTML attributes only; HomeHero/ParableSection split into local sub-components with precomputed transitions.
 
 ## Prioritized backlog
 - **P1** — Email integration (Resend / SendGrid) so signups also send a welcome email from ProfessorKnowOne@gmail.com.

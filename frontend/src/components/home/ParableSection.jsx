@@ -27,12 +27,77 @@ const LINE_REVEAL = {
   viewport: { once: true, amount: 0.6 },
 };
 
+// Pre-computed per-line transitions — static data, no per-render object creation.
+const LINE_TRANSITIONS = PARABLE_LINES.map((_, i) => ({
+  duration: 0.6,
+  delay: i * 0.05,
+}));
+
 const QUOTE_REVEAL = {
   initial: { opacity: 0, y: 22 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, amount: 0.4 },
   transition: { duration: 0.7 },
 };
+
+function ParableSticky() {
+  return (
+    <div className="md:sticky md:top-24">
+      <div className="eyebrow mb-4">The Parable · 1952 — 1958</div>
+      <h2 className="font-display uppercase font-bold text-5xl md:text-7xl leading-[0.9] tracking-tight">
+        Imo<br />and the<br />Hundredth<br />Monkey.
+      </h2>
+      <div className="relative mt-10 border-2 border-current overflow-hidden">
+        <img
+          src={PARABLE_IMG}
+          alt="A macaque on a rocky shore — symbolic of the Koshima troop"
+          className="w-full h-[360px] object-cover duotone"
+          loading="lazy"
+        />
+        <div className="absolute bottom-3 right-3 bg-[hsl(var(--background))] border-2 border-current px-3 py-1 font-display uppercase tracking-widest text-[0.7rem]">
+          Koshima Island · Macaca fuscata
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ParableLines() {
+  return (
+    <>
+      {PARABLE_LINES.map((line, i) => (
+        <motion.p
+          key={line}
+          {...LINE_REVEAL}
+          transition={LINE_TRANSITIONS[i]}
+          className={
+            "font-serif-display leading-tight " +
+            (line === KEY_LINE
+              ? "text-4xl md:text-6xl font-bold text-[hsl(var(--primary))]"
+              : "text-xl md:text-2xl")
+          }
+        >
+          {line}
+        </motion.p>
+      ))}
+    </>
+  );
+}
+
+function ParableQuote() {
+  return (
+    <motion.blockquote
+      {...QUOTE_REVEAL}
+      className="border-l-4 border-[hsl(var(--primary))] pl-6 mt-10"
+    >
+      <p className="font-body italic text-xl leading-relaxed">
+        "When a certain critical number achieves an awareness, this new
+        awareness may be communicated from mind to mind."
+      </p>
+      <footer className="eyebrow mt-3">Ken Keyes, Jr.</footer>
+    </motion.blockquote>
+  );
+}
 
 export default function ParableSection() {
   return (
@@ -41,52 +106,10 @@ export default function ParableSection() {
       data-testid="parable-section"
     >
       <div className="max-w-[1400px] mx-auto px-5 md:px-10 py-24 grid gap-14 md:grid-cols-[1.1fr_1fr] items-start">
-        <div className="md:sticky md:top-24">
-          <div className="eyebrow mb-4">The Parable · 1952 — 1958</div>
-          <h2 className="font-display uppercase font-bold text-5xl md:text-7xl leading-[0.9] tracking-tight">
-            Imo<br />and the<br />Hundredth<br />Monkey.
-          </h2>
-          <div className="relative mt-10 border-2 border-current overflow-hidden">
-            <img
-              src={PARABLE_IMG}
-              alt="A macaque on a rocky shore — symbolic of the Koshima troop"
-              className="w-full h-[360px] object-cover duotone"
-              loading="lazy"
-            />
-            <div className="absolute bottom-3 right-3 bg-[hsl(var(--background))] border-2 border-current px-3 py-1 font-display uppercase tracking-widest text-[0.7rem]">
-              Koshima Island · Macaca fuscata
-            </div>
-          </div>
-        </div>
-
+        <ParableSticky />
         <div className="space-y-7 md:pt-2">
-          {PARABLE_LINES.map((line, i) => (
-            <motion.p
-              key={line}
-              {...LINE_REVEAL}
-              transition={{ duration: 0.6, delay: i * 0.05 }}
-              className={
-                "font-serif-display leading-tight " +
-                (line === KEY_LINE
-                  ? "text-4xl md:text-6xl font-bold text-[hsl(var(--primary))]"
-                  : "text-xl md:text-2xl")
-              }
-            >
-              {line}
-            </motion.p>
-          ))}
-
-          <motion.blockquote
-            {...QUOTE_REVEAL}
-            className="border-l-4 border-[hsl(var(--primary))] pl-6 mt-10"
-          >
-            <p className="font-body italic text-xl leading-relaxed">
-              "When a certain critical number achieves an awareness, this new
-              awareness may be communicated from mind to mind."
-            </p>
-            <footer className="eyebrow mt-3">Ken Keyes, Jr.</footer>
-          </motion.blockquote>
-
+          <ParableLines />
+          <ParableQuote />
           <Link
             to="/read#the-story"
             className="btn-brutal mt-6"

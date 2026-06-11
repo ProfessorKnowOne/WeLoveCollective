@@ -29,6 +29,12 @@ const CARD_REVEAL = {
   viewport: { once: true, amount: 0.3 },
 };
 
+// Pre-computed per-card transitions — static data, no per-render object creation.
+const CARD_TRANSITIONS = PILLARS.map((_, i) => ({
+  delay: i * 0.08,
+  duration: 0.55,
+}));
+
 export default function PillarsSection() {
   return (
     <section className="border-b-2 border-current" data-testid="pillars-section">
@@ -37,7 +43,7 @@ export default function PillarsSection() {
           <motion.div
             key={title}
             {...CARD_REVEAL}
-            transition={{ delay: i * 0.08, duration: 0.55 }}
+            transition={CARD_TRANSITIONS[i]}
             className="border-2 border-current p-7 bg-[hsl(var(--background))]"
             data-testid={`pillar-card-${i}`}
           >
