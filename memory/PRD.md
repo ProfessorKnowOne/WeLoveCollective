@@ -47,7 +47,13 @@ A free, sharable digital edition of Ken Keyes Jr.'s 1981 anti-nuclear classic, p
 ## QA
 - Backend pytest 8/8 PASS (`/app/backend/tests/backend_test.py`).
 - Frontend Playwright suite: all critical flows green; signup idempotency confirmed; TOC scrollspy (30 chapters) confirmed; all 8 chapter images load (naturalWidth > 0); deep-links work; dark-mode confirmed; no Telegram button.
-- See `/app/test_reports/iteration_1.json` and `/app/test_reports/iteration_2.json`.
+- See `/app/test_reports/iteration_1.json`, `iteration_2.json`, `iteration_3.json` (post-refactor regression, 100%).
+
+## Code structure (refactored June 2026 per code review)
+- Pages (`src/Home.jsx`, `src/Reader.jsx`) are thin compositions; shared shells (`NavBar`, `Footer`, `ShareBar`, `SignupForm`) stay at `src/` root.
+- Sub-components live in `src/components/{home,reader,nav,footer,share,signup}/`; reader scroll-spy + hash-scroll extracted to `src/components/reader/hooks.js`.
+- Animation configs are module-level constants; list keys are stable (content-derived); `FOLLOW_SOCIALS` precomputed in `socials.js`; clipboard fallback in `src/lib/clipboard.js`.
+- `theme.js` localStorage stores only the non-sensitive "light"/"dark" preference (documented inline). `components/ui/use-toast.js` is untouched shadcn boilerplate.
 
 ## Prioritized backlog
 - **P1** — Email integration (Resend / SendGrid) so signups also send a welcome email from ProfessorKnowOne@gmail.com.
