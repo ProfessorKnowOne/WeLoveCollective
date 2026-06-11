@@ -1,0 +1,37 @@
+{
+  "summary": "E2E re-verification after content expansion to 30 chapters + social links + chapter images + Telegram removal. Backend pytest 8/8 PASS. Frontend Playwright covers: 30 TOC entries, TOC click + scroll to 'Fighting Over Marbles', DotChart figure, all new block types (quote=27, footnote=32, emphasis=9, prose=346, verse=328) rendering, all 8 chapter images load with naturalWidth>0 (mix of Wikimedia/Unsplash/AI posters), deep-link /read#the-choice scrolls correctly (top=96px), ShareBar has no telegram button and Copy Link shows 'Copied!' feedback (clipboard fallback now works in iframe), dark-mode toggle on Home and Reader, Home + Footer socials all 4 with correct hrefs (youtube=@newways-today, fb=profile.php?id=61587251771353, x=NewWaysToday, mail=ProfessorKnowOne@gmail.com), monkey-poster.jpg loads (1200x655), full signup e2e + idempotency (count 12->13->13).",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "ShareBar clipboard fallback (execCommand) was added since iteration 1 and now successfully shows 'Copied!' in the sandboxed preview iframe — verified in headless Chromium.",
+    "Reader.jsx has grown to ~317 lines with new block types (verse/quote/footnote/emphasis/dotchart). Still well under the 700-line guidance. ChapterBody could be extracted into ./ChapterBody.jsx and DotChart into ./DotChart.jsx if more block types are added.",
+    "bookData.json now contains 30 chapters (~all required content). Two chapter images are served from local /images/* (AI posters) and 6 from external CDNs (Wikimedia, Unsplash) — verified all 8 return naturalWidth > 0. External CDNs are fine but consider self-hosting for offline / long-term archival because the book asks to be reproduced.",
+    "socials.js cleanly centralises social hrefs — Footer and Home both consume from same source. Good DRY.",
+    "Backend signups/count endpoint is correctly named plural (/api/signups/count) — review request mentioned /api/signup/count but that is a typo in the request; existing endpoint is correct and used by frontend.",
+    "Home.jsx hard-codes 3 Unsplash hero/parable/warning image URLs at the top — fine, but if those Unsplash images are ever taken down, page will degrade. Consider self-hosting these as well.",
+    "img elements use loading='lazy' for all chapter and parable images — good for perf with 8+ images."
+  ],
+  "updated_files": [],
+  "success_rate": {
+    "backend": "100% (8/8)",
+    "frontend": "100% (all 9 review-requested checks pass)"
+  },
+  "test_credentials": "none — no auth in this app",
+  "seed_data_creation": "Created 1 new test signup (qa_signup_*@example.com). Total signups in DB went 12 -> 13. Idempotent so re-runs do NOT duplicate.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Frontend BASE = https://website-maker-581.preview.emergentagent.com. data-testid pattern for signup form is signup-{field}-input and signup-submit-button (not just signup-{field}). Backend endpoints: /api/signup (POST), /api/signups (GET), /api/signups/count (GET) — note plural. EmailStr rejects reserved TLDs (.test/.invalid); use @example.com. All 30 chapter ids defined in bookData.json; image-bearing chapter ids are: the-story, nuclear-monster, megaton-madness, the-long-cold-dark, the-choice, mass-action, we-are-all-one, what-you-can-do. ShareBar copy-link fallback (execCommand) confirmed working in iframe.",
+  "rca of the issue": "N/A — no blocking issues. The previous iteration's only minor concern (ShareBar copy-link silently failing in iframe) has been fixed via execCommand fallback and was verified to show 'Copied!' state in this run."
+}

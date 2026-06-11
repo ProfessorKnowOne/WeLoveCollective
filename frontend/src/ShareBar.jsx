@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Twitter, Facebook, Link2, Mail, Send } from "lucide-react";
+import { Twitter, Facebook, Link2, Mail } from "lucide-react";
 
 export default function ShareBar({ title = "The Hundredth Monkey", variant = "inline" }) {
   const [copied, setCopied] = useState(false);
@@ -24,12 +24,6 @@ export default function ShareBar({ title = "The Hundredth Monkey", variant = "in
       label: "Email",
       icon: Mail,
       href: `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(text + "\n\n" + url)}`,
-    },
-    {
-      key: "telegram",
-      label: "Telegram",
-      icon: Send,
-      href: `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`,
     },
   ];
 

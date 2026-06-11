@@ -6,6 +6,27 @@ import ShareBar from "./ShareBar";
 import SignupForm from "./SignupForm";
 import bookData from "./bookData.json";
 
+function DotChart({ caption }) {
+  return (
+    <figure className="border-2 border-current p-6 my-10" data-testid="dotchart">
+      <div
+        className="relative h-64 w-full"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle, currentColor 1.3px, transparent 1.5px)",
+          backgroundSize: "9px 9px",
+        }}
+        aria-label="Dot chart: a single center dot represents the firepower of all of World War II; every other dot is part of today's nuclear arsenal"
+      >
+        <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-4 w-4 rounded-full bg-[hsl(var(--primary))] ring-4 ring-[hsl(var(--background))]" />
+      </div>
+      <figcaption className="mt-4 font-display uppercase tracking-widest text-[0.7rem] opacity-80">
+        {caption}
+      </figcaption>
+    </figure>
+  );
+}
+
 function ChapterBody({ chapter }) {
   return (
     <article
@@ -24,6 +45,24 @@ function ChapterBody({ chapter }) {
           </p>
         )}
         <div className="thick-rule mt-8" />
+        {chapter.image && (
+          <figure
+            className="mt-8 border-2 border-current overflow-hidden"
+            data-testid={`chapter-image-${chapter.id}`}
+          >
+            <img
+              src={chapter.image}
+              alt={chapter.imageCaption || chapter.title}
+              className="w-full max-h-[480px] object-cover duotone"
+              loading="lazy"
+            />
+            {chapter.imageCaption && (
+              <figcaption className="border-t-2 border-current px-3 py-2 font-display uppercase tracking-widest text-[0.65rem] opacity-80">
+                {chapter.imageCaption}
+              </figcaption>
+            )}
+          </figure>
+        )}
       </header>
 
       <div className="space-y-7 max-w-[64ch]">
@@ -44,6 +83,52 @@ function ChapterBody({ chapter }) {
                   </span>
                 ))}
               </motion.div>
+            );
+          }
+          if (block.type === "dotchart") {
+            return <DotChart key={i} caption={block.caption} />;
+          }
+          if (block.type === "footnote") {
+            return (
+              <motion.aside
+                key={i}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5 }}
+                className="footnote-block"
+              >
+                <span className="text-[hsl(var(--primary))] font-bold mr-1">*</span>
+                {block.text}
+              </motion.aside>
+            );
+          }
+          if (block.type === "quote") {
+            return (
+              <motion.blockquote
+                key={i}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5 }}
+                className="quote-block"
+              >
+                {block.text}
+              </motion.blockquote>
+            );
+          }
+          if (block.type === "emphasis") {
+            return (
+              <motion.p
+                key={i}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5 }}
+                className="emphasis-block"
+              >
+                {block.text}
+              </motion.p>
             );
           }
           return (

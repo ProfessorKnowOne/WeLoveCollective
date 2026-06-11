@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, BookOpen, Eye, Users, Sparkles } from "lucide-react";
 import SignupForm from "./SignupForm";
 import ShareBar from "./ShareBar";
+import { SOCIALS } from "./socials";
 
 const HERO_IMG =
   "https://images.unsplash.com/photo-1591622180684-b96c52ef3908?crop=entropy&cs=srgb&fm=jpg&q=85&ixlib=rb-4.1.0&w=2200";
@@ -335,6 +336,36 @@ export default function Home() {
             </p>
             <div className="mt-8">
               <ShareBar title="The Hundredth Monkey" />
+            </div>
+            <div className="mt-10">
+              <div className="eyebrow mb-3">Follow the signal</div>
+              <div className="flex flex-wrap gap-3" data-testid="home-social-links">
+                {SOCIALS.map(({ key, label, href, icon: Icon }) => (
+                  <a
+                    key={key}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-ghost"
+                    data-testid={`home-social-${key}`}
+                  >
+                    <Icon size={14} />
+                    <span>{label}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div className="mt-10 hidden md:block border-2 border-current overflow-hidden max-w-sm">
+              <img
+                src="/images/monkey-poster.jpg"
+                alt="The Hundredth Monkey — activist poster, NewWaysToday edition"
+                className="w-full object-cover"
+                loading="lazy"
+                data-testid="home-monkey-poster"
+              />
+              <div className="border-t-2 border-current px-3 py-2 font-display uppercase tracking-widest text-[0.65rem] opacity-80">
+                NewWaysToday edition poster
+              </div>
             </div>
           </div>
           <div

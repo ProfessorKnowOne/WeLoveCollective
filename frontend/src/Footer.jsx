@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { SOCIALS } from "./socials";
 
 export default function Footer() {
   return (
@@ -8,7 +9,7 @@ export default function Footer() {
       className="relative z-10 mt-24 border-t-2 border-current bg-[hsl(var(--foreground))] text-[hsl(var(--background))]"
       data-testid="site-footer"
     >
-      <div className="max-w-[1400px] mx-auto px-5 md:px-10 py-16 grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="max-w-[1400px] mx-auto px-5 md:px-10 py-16 grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <div className="eyebrow text-[hsl(var(--primary))] mb-3">A NewWaysToday Project</div>
           <h3 className="font-display uppercase font-bold text-3xl md:text-5xl leading-[0.9] tracking-tight">
@@ -24,7 +25,7 @@ export default function Footer() {
           <div className="eyebrow text-[hsl(var(--primary))] mb-3">Contact</div>
           <a
             href="mailto:ProfessorKnowOne@gmail.com"
-            className="font-display font-bold uppercase text-2xl md:text-3xl break-words hover:text-[hsl(var(--primary))] transition-colors"
+            className="font-display font-bold uppercase text-xl md:text-2xl break-words hover:text-[hsl(var(--primary))] transition-colors"
             data-testid="footer-contact-email"
           >
             ProfessorKnowOne<span className="opacity-50">@</span>gmail.com
@@ -32,6 +33,29 @@ export default function Footer() {
           <p className="font-body opacity-70 mt-4 text-base">
             Letters from would-be hundredth-monkeys welcome.
           </p>
+        </div>
+
+        <div>
+          <div className="eyebrow text-[hsl(var(--primary))] mb-3">Follow</div>
+          <ul className="space-y-3">
+            {SOCIALS.filter((s) => s.key !== "email").map(({ key, label, handle, href, icon: Icon }) => (
+              <li key={key}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-3 hover:text-[hsl(var(--primary))] transition-colors"
+                  data-testid={`footer-social-${key}`}
+                >
+                  <Icon size={18} />
+                  <span className="leading-tight">
+                    <span className="block font-display uppercase tracking-widest text-sm">{label}</span>
+                    <span className="block font-body text-sm opacity-70 group-hover:opacity-100">{handle}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div>
