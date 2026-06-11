@@ -34,12 +34,33 @@ export default function ShareBar({ title = "The Hundredth Monkey", variant = "in
   ];
 
   const copyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(url);
+    const flash = () => {
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
+    };
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(url);
+        return flash();
+      }
+      throw new Error("clipboard-unavailable");
     } catch (e) {
-      console.error(e);
+      // Fallback for sandboxed iframes / older browsers
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        flash();
+      } catch (err) {
+        // Last resort: open a prompt so user can copy manually
+        window.prompt("Copy this link:", url);
+      }
     }
   };
 
