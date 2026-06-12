@@ -1,12 +1,11 @@
 import React from "react";
 import Field from "./components/signup/Field";
+import SignupFeedback from "./components/signup/SignupFeedback";
 import { useSignup } from "./components/signup/useSignup";
 
-export default function SignupForm() {
-  const { form, status, message, setField, handleSubmit } = useSignup();
-
+function SignupFields({ form, setField }) {
   return (
-    <form onSubmit={handleSubmit} className="grid gap-4" data-testid="signup-form">
+    <>
       <div className="grid sm:grid-cols-2 gap-4">
         <Field
           label="First Name"
@@ -25,7 +24,6 @@ export default function SignupForm() {
           testId="signup-email-input"
         />
       </div>
-
       <Field
         label="Why are you joining? (optional)"
         multiline
@@ -35,7 +33,16 @@ export default function SignupForm() {
         placeholder="I want to be the hundredth monkey because…"
         testId="signup-why-input"
       />
+    </>
+  );
+}
 
+export default function SignupForm() {
+  const { form, status, message, setField, handleSubmit } = useSignup();
+
+  return (
+    <form onSubmit={handleSubmit} className="grid gap-4" data-testid="signup-form">
+      <SignupFields form={form} setField={setField} />
       <div className="flex flex-wrap items-center gap-4 pt-2">
         <button
           type="submit"
@@ -49,21 +56,7 @@ export default function SignupForm() {
           No spam. No surveillance. Pass it on.
         </p>
       </div>
-
-      {message && (
-        <div
-          className={
-            "mt-2 border-2 px-4 py-3 font-display uppercase tracking-widest text-sm " +
-            (status === "success"
-              ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]"
-              : "border-[hsl(var(--destructive))] text-[hsl(var(--destructive))]")
-          }
-          data-testid="signup-feedback"
-          role="status"
-        >
-          {message}
-        </div>
-      )}
+      <SignupFeedback status={status} message={message} />
     </form>
   );
 }

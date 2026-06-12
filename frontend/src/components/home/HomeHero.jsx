@@ -41,30 +41,38 @@ function HeroBackground() {
   );
 }
 
-function HeroCopy() {
+function HeroKicker() {
+  return (
+    <motion.div
+      initial="hidden"
+      animate="show"
+      variants={fadeUp}
+      className="flex items-center gap-3 mb-8"
+    >
+      <span className="pulse-dot" aria-hidden />
+      <span className="eyebrow">NewWaysToday · Field Dispatch № 100</span>
+    </motion.div>
+  );
+}
+
+function HeroHeadline() {
+  return (
+    <motion.h1
+      initial="hidden"
+      animate="show"
+      custom={1}
+      variants={fadeUp}
+      className="hero-title max-w-[14ch]"
+      data-testid="hero-title"
+    >
+      The<br />Hundredth<br />Monkey<span className="text-[hsl(var(--primary))]">.</span>
+    </motion.h1>
+  );
+}
+
+function HeroLede() {
   return (
     <>
-      <motion.div
-        initial="hidden"
-        animate="show"
-        variants={fadeUp}
-        className="flex items-center gap-3 mb-8"
-      >
-        <span className="pulse-dot" aria-hidden />
-        <span className="eyebrow">NewWaysToday · Field Dispatch № 100</span>
-      </motion.div>
-
-      <motion.h1
-        initial="hidden"
-        animate="show"
-        custom={1}
-        variants={fadeUp}
-        className="hero-title max-w-[14ch]"
-        data-testid="hero-title"
-      >
-        The<br />Hundredth<br />Monkey<span className="text-[hsl(var(--primary))]">.</span>
-      </motion.h1>
-
       <motion.p
         initial="hidden"
         animate="show"
@@ -78,7 +86,6 @@ function HeroCopy() {
         </span>
         "
       </motion.p>
-
       <motion.p
         initial="hidden"
         animate="show"
@@ -123,7 +130,9 @@ export default function HomeHero() {
     >
       <HeroBackground />
       <div className="max-w-[1400px] mx-auto px-5 md:px-10 pt-20 pb-28 md:pt-32 md:pb-40 relative">
-        <HeroCopy />
+        <HeroKicker />
+        <HeroHeadline />
+        <HeroLede />
         <HeroCtas />
         <motion.div
           {...SCROLL_HINT}

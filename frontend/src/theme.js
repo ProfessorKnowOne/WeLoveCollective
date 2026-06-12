@@ -22,6 +22,8 @@ export function ThemeProvider({ children }) {
     localStorage.setItem("monkey-theme", theme);
   }, [theme]);
 
+  // NOTE (lint): `setTheme` is a stable React state setter and `t` is the updater's
+  // own parameter — neither is a reactive dependency.
   const toggle = useCallback(
     () => setTheme((t) => (t === "dark" ? "light" : "dark")),
     []
